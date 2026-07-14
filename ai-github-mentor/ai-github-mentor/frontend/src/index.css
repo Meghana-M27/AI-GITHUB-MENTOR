@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2f40 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #2a2f40;
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid #e8a33d;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-signal text-base font-semibold px-4 py-2 rounded-lg hover:bg-signal-soft transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-base-raised text-ink border border-base-border font-medium px-4 py-2 rounded-lg hover:border-signal/50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .card {
+    @apply bg-base-surface border border-base-border rounded-xl;
+  }
+  .input-field {
+    @apply bg-base-raised border border-base-border rounded-lg px-4 py-2.5 text-ink placeholder:text-ink-faint focus:border-signal/60 transition-colors w-full;
+  }
+}
+
+.prose-chat p {
+  margin-bottom: 0.6em;
+}
+.prose-chat p:last-child {
+  margin-bottom: 0;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.4em 0 0.6em 1.2em;
+}
+.prose-chat li {
+  margin-bottom: 0.25em;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  margin: 0.8em 0 0.4em;
+}
+.prose-chat code {
+  background: rgba(232, 163, 61, 0.12);
+  color: #f4c878;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+.prose-chat pre {
+  background: #0d0f16;
+  border: 1px solid #2a2f40;
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.prose-chat pre code {
+  background: none;
+  padding: 0;
+  color: #eceef5;
+}
+.prose-chat a {
+  color: #e8a33d;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
